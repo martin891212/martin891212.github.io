@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERP Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+body { background:#f4f6f9; overflow-x:hidden; }
+
+.sidebar{
+  width:250px;height:100vh;position:fixed;
+  background:#1f2937;color:#fff;padding-top:20px;
+}
+
+.sidebar a{
+  color:#d1d5db;display:block;padding:14px 24px;
+  text-decoration:none;
+}
+
+.sidebar a:hover{background:#374151;color:#fff;}
+
+.main-content{margin-left:250px;padding:20px;}
+
+.topbar{
+  background:#fff;padding:15px 25px;
+  border-radius:15px;margin-bottom:25px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+
+.stat-card{
+  border-radius:18px;color:#fff;padding:25px;
+}
+
+.bg-blue{background:linear-gradient(135deg,#0d6efd,#3b82f6);}
+.bg-green{background:linear-gradient(135deg,#198754,#22c55e);}
+.bg-orange{background:linear-gradient(135deg,#fd7e14,#f59e0b);}
+.bg-red{background:linear-gradient(135deg,#dc3545,#ef4444);}
+
+.table-card{
+  background:#fff;border-radius:18px;padding:20px;
+}
+
+.user-box{display:flex;align-items:center;gap:10px;}
+
+.avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:#0d6efd;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h4 class="text-center mb-4">ERP SYSTEM</h4>
+  <a href="#">儀表板</a>
+  <a href="#">庫存管理</a>
+  <a href="#">訂單管理</a>
+</div>
+
+<!-- Main -->
+<div class="main-content">
+
+<!-- TOPBAR（已修正） -->
+<div class="topbar">
+
+  <h4>ERP 儀表板</h4>
+
+  <div class="dropdown">
+
+    <div class="user-box dropdown-toggle"
+         data-bs-toggle="dropdown"
+         style="cursor:pointer;">
+      <div class="avatar">M</div>
+      <div>
+        <div class="fw-bold">Martin</div>
+        <small class="text-muted">Administrator</small>
+      </div>
+    </div>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow">
+      <li>
+        <a class="dropdown-item text-danger" href="#" onclick="logout()">
+          <i class="bi bi-box-arrow-right"></i> 登出
+        </a>
+      </li>
+    </ul>
+
+  </div>
+
+</div>
+
+<!-- Stats -->
+<div class="row g-4 mb-4">
+
+  <div class="col-md-3">
+    <div class="stat-card bg-blue">今日訂單 128</div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="stat-card bg-green">營收 $892K</div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="stat-card bg-orange">庫存 3421</div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="stat-card bg-red">待處理 17</div>
+  </div>
+
+</div>
+
+<!-- Table -->
+<div class="table-card">
+
+  <div class="d-flex justify-content-between mb-3">
+    <h5>最新訂單</h5>
+
+    <button class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#addModal">
+      新增訂單
+    </button>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>品名</th>
+        <th>數量</th>
+        <th>單位</th>
+        <th>日期</th>
+      </tr>
+    </thead>
+
+    <tbody id="tableBody">
+    </tbody>
+  </table>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="addModal">
+
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5>新增訂單</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <input id="name" class="form-control mb-2" placeholder="品名">
+        <input id="qty" type="number" class="form-control mb-2" placeholder="數量">
+        <input id="unit" class="form-control mb-2" placeholder="單位">
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button class="btn btn-secondary" onclick="clearForm()">清空</button>
+        <button class="btn btn-danger" data-bs-dismiss="modal">取消</button>
+        <button class="btn btn-primary" onclick="save()">儲存</button>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+function logout(){
+  window.location.href = "ERP登入.html";
+}
+
+function clearForm(){
+  document.getElementById("name").value="";
+  document.getElementById("qty").value="";
+  document.getElementById("unit").value="";
+}
+
+function save(){
+
+  const n = document.getElementById("name").value;
+  const q = document.getElementById("qty").value;
+  const u = document.getElementById("unit").value;
+
+  if(!n || !q || !u){
+    alert("請輸入完整資料");
+    return;
+  }
+
+  document.getElementById("tableBody").innerHTML += `
+    <tr>
+      <td>${n}</td>
+      <td>${q}</td>
+      <td>${u}</td>
+      <td>${new Date().toLocaleDateString()}</td>
+    </tr>
+  `;
+
+  clearForm();
+
+  bootstrap.Modal.getInstance(
+    document.getElementById("addModal")
+  ).hide();
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
