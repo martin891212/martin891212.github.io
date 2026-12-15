@@ -498,6 +498,64 @@
         bottom: 14px;
       }
     }
+    
+    /* =========================
+       技術能力區塊
+    ========================= */
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    
+    .skill-card {
+      padding: 24px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(35, 53, 46, .08);
+    }
+    
+    .skill-card h3 {
+      margin: 0 0 16px;
+      color: var(--green-dark);
+      font-size: 19px;
+      font-weight: 700;
+    }
+    
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    
+    .skill-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      color: var(--green-dark);
+      background: #e4eee5;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    
+    .skill-description {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    
+    @media (max-width: 767px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
 
   </style>
 </head>
@@ -680,6 +738,117 @@
       </div>
 
     </section>
+
+      <!-- =========================
+           技術能力
+      ========================= -->
+      
+      <section class="content-section"
+               id="skills"
+               aria-labelledby="skills-title">
+      
+        <h2 class="section-heading" id="skills-title">
+          技術能力
+        </h2>
+      
+        <div class="skills-grid">
+      
+          <!-- 程式語言 -->
+      
+          <div class="skill-card">
+      
+            <h3>程式語言與網頁開發</h3>
+      
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">C#</span>
+              <span class="skill-tag">PHP</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">Java（學習中）</span>
+            </div>
+      
+            <p class="skill-description">
+              具備程式設計與網頁開發基礎，
+              持續精進程式邏輯與系統開發能力。
+            </p>
+      
+          </div>
+
+
+          <!-- 開發工具 -->
+      
+          <div class="skill-card">
+      
+            <h3>開發工具</h3>
+      
+            <div class="skill-tags">
+              <span class="skill-tag">Visual Studio</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Google Colab</span>
+              <span class="skill-tag">Spyder</span>
+              <span class="skill-tag">MATLAB</span>
+              <span class="skill-tag">Draw.io</span>
+            </div>
+      
+            <p class="skill-description">
+              使用不同開發工具進行程式撰寫、
+              資料分析與系統架構圖繪製。
+            </p>
+      
+          </div>
+      
+      
+          <!-- 技術應用 -->
+      
+          <div class="skill-card">
+      
+            <h3>技術應用</h3>
+      
+            <div class="skill-tags">
+              <span class="skill-tag">網站開發</span>
+              <span class="skill-tag">資料分析</span>
+              <span class="skill-tag">影像辨識</span>
+              <span class="skill-tag">資料庫操作</span>
+              <span class="skill-tag">系統測試</span>
+              <span class="skill-tag">AI 應用</span>
+            </div>
+      
+            <p class="skill-description">
+              曾參與影像辨識、AI 聊天機器人、
+              資料分析及系統測試相關專題。
+            </p>
+      
+          </div>
+      
+      
+          <!-- 資訊系統 -->
+      
+          <div class="skill-card">
+      
+            <h3>資訊系統與維運</h3>
+      
+            <div class="skill-tags">
+              <span class="skill-tag">ERP 系統</span>
+              <span class="skill-tag">NAS 權限管理</span>
+              <span class="skill-tag">VPN 設定</span>
+              <span class="skill-tag">OA 流程管理</span>
+              <span class="skill-tag">資訊設備維護</span>
+              <span class="skill-tag">網路拓樸圖</span>
+            </div>
+      
+            <p class="skill-description">
+              具備企業資訊系統維護、
+              使用者權限管理及系統問題排除經驗。
+            </p>
+      
+          </div>
+      
+        </div>
+      
+      </section>
 
 
     <!-- =========================
