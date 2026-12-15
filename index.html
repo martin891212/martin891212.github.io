@@ -1,16 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="QVUDnYAZDCoWwvZvs3g8Us8oTyvPAGY_BzK7FSDskQg">
-  <meta name="description" content="游承學的個人介紹、榮譽、專業證照、進修課程與興趣。">
-  <title>游承學｜個人簡介</title>
 
-  <!-- Bootstrap 3：沿用原網站使用的框架 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+  <meta name="google-site-verification"
+        content="QVUDnYAZDCoWwvZvs3g8Us8oTyvPAGY_BzK7FSDskQg">
+
+  <meta name="description"
+        content="游承學的個人介紹、工作經歷、專業證照、進修紀錄與生活興趣。">
+
+  <title>游承學｜個人網站</title>
+
+  <!-- Bootstrap 3 -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
 
   <style>
+    /* =========================
+       1. 全域設定
+    ========================= */
+
     :root {
       --ink: #263238;
       --muted: #62736a;
@@ -20,37 +31,86 @@
       --line: #e5ebe5;
     }
 
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       padding-top: 50px;
       color: var(--ink);
       background: #fff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
       line-height: 1.75;
     }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* =========================
+       2. 導覽列
+    ========================= */
 
     .navbar-inverse {
       background: rgba(35, 53, 46, .97);
       border: 0;
       box-shadow: 0 2px 12px rgba(25, 43, 35, .12);
     }
+
     .navbar-inverse .navbar-brand,
-    .navbar-inverse .navbar-nav > li > a { color: #f7faf7; }
-    .navbar-inverse .navbar-brand { font-weight: 700; letter-spacing: .04em; }
+    .navbar-inverse .navbar-nav > li > a {
+      color: #f7faf7;
+    }
+
+    .navbar-inverse .navbar-brand {
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
     .navbar-inverse .navbar-nav > li > a:hover,
-    .navbar-inverse .navbar-nav > li > a:focus { color: #cfe4d2; background: rgba(255,255,255,.08); }
-    .navbar-inverse .navbar-toggle { border-color: rgba(255,255,255,.4); }
+    .navbar-inverse .navbar-nav > li > a:focus {
+      color: #cfe4d2;
+      background: rgba(255,255,255,.08);
+    }
+
+    .navbar-inverse .navbar-toggle {
+      border-color: rgba(255,255,255,.4);
+    }
+
     .navbar-inverse .navbar-toggle:hover,
-    .navbar-inverse .navbar-toggle:focus { background: rgba(255,255,255,.12); }
+    .navbar-inverse .navbar-toggle:focus {
+      background: rgba(255,255,255,.12);
+    }
+
+    /* =========================
+       3. 首頁主視覺
+    ========================= */
 
     .hero {
       position: relative;
       overflow: hidden;
       padding: 78px 0 82px;
       color: white;
-      background: linear-gradient(125deg, #354f45 0%, #52796f 58%, #86a98e 100%);
+      background: linear-gradient(
+        125deg,
+        #354f45 0%,
+        #52796f 58%,
+        #86a98e 100%
+      );
     }
-    .hero:after {
+
+    .hero::after {
       content: "";
       position: absolute;
       width: 330px;
@@ -59,55 +119,319 @@
       top: -145px;
       border: 1px solid rgba(255,255,255,.18);
       border-radius: 50%;
-      box-shadow: 0 0 0 35px rgba(255,255,255,.04), 0 0 0 70px rgba(255,255,255,.03);
+      box-shadow:
+        0 0 0 35px rgba(255,255,255,.04),
+        0 0 0 70px rgba(255,255,255,.03);
     }
-    .hero-content { position: relative; z-index: 1; }
-    .hero-kicker { color: #d9eadc; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
-    .hero h1 { margin: 12px 0; font-size: 42px; font-weight: 700; letter-spacing: .04em; }
-    .hero p { max-width: 620px; color: rgba(255,255,255,.88); font-size: 17px; }
-    .hero-link {
-      display: inline-block;
-      margin-top: 17px;
-      padding: 9px 18px;
-      color: var(--green-dark);
-      background: #fff;
-      border-radius: 24px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .hero-link:hover, .hero-link:focus { color: var(--green-dark); background: #e7f0e7; text-decoration: none; }
 
-    main { padding: 30px 0 65px; }
-    .content-section { padding: 38px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 65px; }
-    .section-heading { margin: 0 0 24px; color: var(--green-dark); font-size: 27px; font-weight: 700; }
-    .section-heading:after { content: ""; display: block; width: 42px; height: 3px; margin-top: 10px; background: #8eae8f; border-radius: 3px; }
-    .intro-card, .info-card {
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      color: #d9eadc;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 12px 0;
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: rgba(255,255,255,.88);
+      font-size: 17px;
+    }
+
+    /* =========================
+       4. 主要內容
+    ========================= */
+
+    main {
+      padding: 30px 0 65px;
+    }
+
+    .content-section {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 65px;
+    }
+
+    .section-heading {
+      margin: 0 0 24px;
+      color: var(--green-dark);
+      font-size: 27px;
+      font-weight: 700;
+    }
+
+    .section-heading::after {
+      content: "";
+      display: block;
+      width: 42px;
+      height: 3px;
+      margin-top: 10px;
+      background: #8eae8f;
+      border-radius: 3px;
+    }
+
+    .intro-card,
+    .info-card {
       padding: 24px;
       background: var(--cream);
       border: 1px solid var(--line);
       border-radius: 12px;
     }
-    .intro-card p { margin: 0; font-size: 17px; }
-    .info-list { margin: 0; padding: 0; list-style: none; }
-    .info-list li { position: relative; margin: 0; padding: 13px 16px 13px 34px; border-bottom: 1px solid var(--line); }
-    .info-list li:last-child { border-bottom: 0; }
-    .info-list li:before { content: ""; position: absolute; left: 8px; top: 23px; width: 8px; height: 8px; background: #83a38a; border-radius: 50%; }
-    .info-card a { color: #416d5b; text-decoration: underline; text-underline-offset: 3px; }
-    .info-card a:hover { color: #263f34; }
 
-    .interest-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    .interest-label { margin: 0 0 4px; color: var(--green-dark); font-size: 18px; font-weight: 700; }
-    .interest-note { margin: 0 0 12px; color: var(--muted); }
-    .succulent-carousel { max-width: 760px; margin: 14px auto 5px; overflow: hidden; border-radius: 12px; background: #26382f; }
-    .succulent-carousel .item img { width: 100%; height: 430px; object-fit: cover; }
-    .succulent-carousel .carousel-caption { text-shadow: 0 1px 4px rgba(0,0,0,.85); }
-    .succulent-carousel .carousel-caption h3 { font-size: 20px; font-weight: 700; }
-    .succulent-carousel .carousel-control { background-image: none; }
-    .carousel-indicators li { border-color: #fff; }
-    .carousel-indicators .active { background: #fff; }
+    .info-card {
+      margin-bottom: 18px;
+    }
 
-    footer { padding: 22px 0; color: #dfe9e1; background: #263b32; text-align: center; }
-    footer p { margin: 0; }
+    .info-card h3 {
+      margin-top: 8px;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .info-card a {
+      color: #416d5b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .info-card a:hover {
+      color: #263f34;
+    }
+
+    /* =========================
+       5. 工作經歷
+    ========================= */
+
+    .total-experience {
+      margin: 0 0 20px;
+      color: var(--green-dark);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .experience-item {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .experience-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .job-title {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .job-date {
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .job-duration {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .experience-list {
+      padding-left: 22px;
+    }
+
+    .experience-list li {
+      margin-bottom: 6px;
+    }
+
+    /* =========================
+       6. 榮譽與比賽
+    ========================= */
+
+    .honor-title {
+      margin-top: 8px;
+      color: var(--green-dark);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .honor-images {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 18px;
+      margin: 18px 0 28px;
+    }
+
+    .honor-images img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    #coastline-project {
+      width: 250px;
+      height: 355px;
+      object-fit: contain;
+    }
+
+    .honor-list {
+      padding-left: 24px;
+    }
+
+    .honor-list li {
+      margin-bottom: 10px;
+    }
+
+    /* =========================
+       7. 證照與結訓證明
+    ========================= */
+
+    .info-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li {
+      position: relative;
+      margin: 0;
+      padding: 13px 16px 13px 34px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .info-list li::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 23px;
+      width: 8px;
+      height: 8px;
+      background: #83a38a;
+      border-radius: 50%;
+    }
+
+    .certificate-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .certificate-gallery figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    .certificate-gallery img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .certificate-gallery figcaption {
+      margin-top: 12px;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    /* =========================
+       8. 興趣
+    ========================= */
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .interest-label {
+      margin: 0 0 4px;
+      color: var(--green-dark);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .interest-note {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    /* 多肉植物輪播 */
+
+    .succulent-carousel {
+      width: 100%;
+      max-width: 760px;
+      margin: 18px auto 25px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #26382f;
+    }
+
+    .succulent-carousel .item img {
+      display: block;
+      width: 100%;
+      height: 420px;
+      object-fit: contain;
+      margin: 0 auto;
+      background-color: #f5f7f2;
+    }
+
+    .succulent-carousel .carousel-caption {
+      text-shadow: 0 1px 4px rgba(0,0,0,.85);
+    }
+
+    .succulent-carousel .carousel-caption h3 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .succulent-carousel .carousel-control {
+      background-image: none;
+    }
+
+    .carousel-indicators li {
+      border-color: #fff;
+    }
+
+    .carousel-indicators .active {
+      background: #fff;
+    }
+
+    /* =========================
+       9. 頁尾
+    ========================= */
+
+    footer {
+      padding: 22px 0;
+      color: #dfe9e1;
+      background: #263b32;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    /* 回到頂部 */
+
     #backToTop {
       position: fixed;
       right: 22px;
@@ -123,306 +447,803 @@
       border-radius: 50%;
       box-shadow: 0 4px 12px rgba(0,0,0,.2);
       font-size: 22px;
+      cursor: pointer;
     }
-    #backToTop:hover, #backToTop:focus { background: var(--green); }
+
+    #backToTop:hover,
+    #backToTop:focus {
+      background: var(--green);
+    }
+
+    /* =========================
+       10. 手機版
+    ========================= */
 
     @media (max-width: 767px) {
-      .hero { padding: 58px 0 62px; }
-      .hero h1 { font-size: 34px; }
-      .hero p { font-size: 16px; }
-      main { padding-top: 12px; }
-      .content-section { padding: 28px 0; }
-      .section-heading { font-size: 24px; }
-      .succulent-carousel .item img { height: 280px; }
-      #backToTop { right: 14px; bottom: 14px; }
-    }
-        /* 多肉植物輪播圖片尺寸 */
-    .succulent-carousel {
-      width: 100%;
-      max-width: 760px;
-      margin: 18px auto 25px;
-    }
-    
-    .succulent-carousel .item img {
-      display: block;
-      width: 100%;
-      height: 420px;
-      object-fit: contain;
-      margin: 0 auto;
-      background-color: #f5f7f2;
-    }
-    
-    @media (max-width: 767px) {
+
+      .hero {
+        padding: 58px 0 62px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      main {
+        padding-top: 12px;
+      }
+
+      .content-section {
+        padding: 28px 0;
+      }
+
+      .section-heading {
+        font-size: 24px;
+      }
+
+      .certificate-gallery {
+        grid-template-columns: 1fr;
+      }
+
       .succulent-carousel .item img {
         height: 280px;
       }
+
+      #backToTop {
+        right: 14px;
+        bottom: 14px;
+      }
     }
-    #coastline-project {
-                    width: 250px;
-                    height:355px;
-                  }
+
   </style>
 </head>
+
 <body>
-  <nav class="navbar navbar-inverse navbar-fixed-top" aria-label="主要導覽">
+
+  <!-- =========================
+       導覽列
+  ========================= -->
+
+  <nav class="navbar navbar-inverse navbar-fixed-top"
+       aria-label="主要導覽">
+
     <div class="container">
+
       <div class="navbar-header">
-        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#mainNav" aria-expanded="false" aria-controls="mainNav">
+
+        <button type="button"
+                class="navbar-toggle collapsed"
+                data-toggle="collapse"
+                data-target="#mainNav"
+                aria-expanded="false"
+                aria-controls="mainNav">
+
           <span class="sr-only">開啟導覽選單</span>
-          <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+
         </button>
+
+        <a class="navbar-brand" href="#top">
+          游承學
+        </a>
+
       </div>
+
       <div class="collapse navbar-collapse" id="mainNav">
+
         <ul class="nav navbar-nav navbar-right">
+
           <li><a href="#experience">工作經歷</a></li>
           <li><a href="#honors">榮譽榜</a></li>
           <li><a href="#certificates">專業證照</a></li>
           <li><a href="#training">結訓證明</a></li>
           <li><a href="#interests">興趣</a></li>
-          <li><a href="https://youtu.be/hLgcRZpjvcc" target="_blank" rel="noopener noreferrer">線上活動表單</a></li>
+
+          <li>
+            <a href="https://youtu.be/hLgcRZpjvcc"
+               target="_blank"
+               rel="noopener noreferrer">
+              線上活動表單
+            </a>
+          </li>
+
         </ul>
+
       </div>
+
     </div>
+
   </nav>
 
+
+  <!-- =========================
+       首頁
+  ========================= -->
+
   <header class="hero" id="top">
+
     <div class="container hero-content">
-      <div class="hero-kicker">Personal Profile</div>
+
+      <div class="hero-kicker">
+        Personal Profile
+      </div>
+
       <h1>你好，我是游承學</h1>
-      <p>歡迎來到我的個人網站。這裡整理了我的榮譽、專業證照、進修紀錄與生活興趣。</p>
+
+      <p>
+        歡迎來到我的個人網站。
+        這裡整理了我的工作經歷、榮譽、
+        專業證照、進修紀錄與生活興趣。
+      </p>
+
     </div>
+
   </header>
 
+
   <main class="container">
-    <section class="content-section" id="experience" aria-labelledby="experience-title">
-      <h2 class="section-heading" id="experience-title">工作經歷</h2>
-      <h2>總工作年資：<span id="total-experience"></span></h2>
+
+    <!-- =========================
+         工作經歷
+    ========================= -->
+
+    <section class="content-section"
+             id="experience"
+             aria-labelledby="experience-title">
+
+      <h2 class="section-heading" id="experience-title">
+        工作經歷
+      </h2>
+
+      <p class="total-experience">
+        總工作年資：
+        <span id="total-experience">計算中...</span>
+      </p>
+
       <div class="info-card">
-          <div class="experience-item">
-              <h2>某鋼鐵業 MIS</h2>
-              <p class="job-date">2026/3~仍在職</p>
-              <p>工作年資：<span class="job-duration"></span></p>
-      
-              <ul class="info-list">
-                  <li>NAS系統使用者權限設定及帳戶建立</li>
-                  <li>騰訊企業郵箱使用者帳戶建立及歸檔備份</li>
-                  <li>鼎新(鼎捷)ERP系統問題排除</li>
-                  <li>電腦資訊設備維護管理</li>
-                  <li>軟體合約續約事宜</li>
-                  <li>設定VPN</li>
-                  <li>修改鼎新(鼎捷)OA系統流程</li>
-                  <li>釘釘OA系統表單及審批流程設計</li>
-              </ul>
-          </div>
-          <hr>
-          <div class="experience-item">
-              <h2>天崗資訊有限公司 研發部助理</h2>
-              <p class="job-date">2025/7~2025/9</p>
-              <p>工作年資：<span class="job-duration"></span></p>
-      
-              <ul class="info-list">
-                  <li>定期與客戶開會，報告系統修改進度</li>
-                  <li>統整客戶需求並製作簡報交付工程師修改系統</li>
-                  <li>系統測試</li>
-              </ul>
-          </div>
+
+        <!-- 第一份工作 -->
+
+        <div class="experience-item">
+
+          <h3 class="job-title">
+            某鋼鐵業 MIS
+          </h3>
+
+          <p class="job-date">
+            2026/3～仍在職
+          </p>
+
+          <p>
+            工作年資：
+            <span class="job-duration">計算中...</span>
+          </p>
+
+          <ul class="experience-list">
+
+            <li>NAS 系統使用者權限設定及帳戶建立</li>
+
+            <li>騰訊企業郵箱使用者帳戶建立及歸檔備份</li>
+
+            <li>鼎新（鼎捷）ERP 系統問題排除</li>
+
+            <li>電腦資訊設備維護管理</li>
+
+            <li>軟體合約續約事宜</li>
+
+            <li>設定 VPN</li>
+
+            <li>修改鼎新（鼎捷）OA 系統流程</li>
+
+            <li>釘釘 OA 系統表單及審批流程設計</li>
+
+          </ul>
+
+        </div>
+
+
+        <!-- 第二份工作 -->
+
+        <div class="experience-item">
+
+          <h3 class="job-title">
+            天崗資訊有限公司｜研發部助理
+          </h3>
+
+          <p class="job-date">
+            2025/7～2025/9
+          </p>
+
+          <p>
+            工作年資：
+            <span class="job-duration">計算中...</span>
+          </p>
+
+          <ul class="experience-list">
+
+            <li>定期與客戶開會，報告系統修改進度</li>
+
+            <li>統整客戶需求並製作簡報交付工程師修改系統</li>
+
+            <li>系統測試</li>
+
+          </ul>
+
+        </div>
+
       </div>
+
     </section>
 
-    <section class="content-section" id="honors" aria-labelledby="honors-title">
-      <h2 class="section-heading" id="honors-title">榮譽榜</h2>
+
+    <!-- =========================
+         榮譽榜
+    ========================= -->
+
+    <section class="content-section"
+             id="honors"
+             aria-labelledby="honors-title">
+
+      <h2 class="section-heading" id="honors-title">
+        榮譽榜
+      </h2>
+
       <div class="info-card">
-          <h2>校園畢業專題比賽理論組第二名</h2><br>
-          <img src="images/專題比賽.png" alt="校園專題比賽">
-          <img  id="coastline-project" src="images/專題海岸線.jpg" alt="海岸線變化分析圖">
-          <h2>2023 GSS AI Chatbot Hackathon 校園組 遺珠獎</h2><br>
-            <img src="images/ai chatbot.png" alt="Python 程式設計與 AI 輔助開發應用進階班結訓證明"><br>
-            <ol>
-              <p>AI機器人功能<a href="https://www.youtube.com/watch?v=ljIl2qmw_4k&amp;list=LL&amp;index=1&amp;ab_channel=GSSAIChatbotHackathon" target="_blank" rel="noopener noreferrer">觀看比賽影片</a></p>
-              <li>提供學生、教職員和訪客對校園服務的查詢和支援，例如食堂、宿舍、健身中心、醫療設施等。</li>
-              <li>提供校園設施的開放時間、預約方式、場地租借等相關資訊。</li>
-              <li>聊天機器人可以幫助使用者預訂或取消服務，例如預約會議室、報名活動等。</li>
-              <li>提供學校的最新消息、公告、校園活動等相關資訊，讓學生和教職員能夠快速獲取校園內的重要消息。</li>
-              <li>可以提供推送功能，讓用戶可以訂閱特定的消息類別或主題，以便及時接收相關資訊。</li>
-              <li>提供關於校園交通的資訊，例如公共交通路線、校車時刻表、停車場指南等，幫助學生和教職員在校園內外的交通方面做出適當安排。</li>
-              <li>提供即時交通狀況的查詢，例如交通堵塞情況、公車到站時間等，讓用戶能夠更好地預測和規劃行程。</li>
-            </ol>
-          </div>
+
+        <h3 class="honor-title">
+          校園畢業專題比賽理論組第二名
+        </h3>
+
+        <div class="honor-images">
+
+          <img src="images/專題比賽.png"
+               alt="校園專題比賽照片"
+               loading="lazy">
+
+          <img id="coastline-project"
+               src="images/專題海岸線.jpg"
+               alt="海岸線變化分析圖"
+               loading="lazy">
+
+        </div>
+
+
+        <h3 class="honor-title">
+          2023 GSS AI Chatbot Hackathon 校園組 遺珠獎
+        </h3>
+
+        <div class="honor-images">
+
+          <img src="images/ai chatbot.png"
+               alt="AI Chatbot 比賽作品"
+               loading="lazy">
+
+        </div>
+
+        <p>
+          AI 機器人功能：
+          <a href="https://www.youtube.com/watch?v=ljIl2qmw_4k&list=LL&index=1&ab_channel=GSSAIChatbotHackathon"
+             target="_blank"
+             rel="noopener noreferrer">
+            觀看比賽影片
+          </a>
+        </p>
+
+        <ol class="honor-list">
+
+          <li>
+            提供學生、教職員和訪客對校園服務的查詢和支援，
+            例如食堂、宿舍、健身中心、醫療設施等。
+          </li>
+
+          <li>
+            提供校園設施的開放時間、預約方式、
+            場地租借等相關資訊。
+          </li>
+
+          <li>
+            聊天機器人可以幫助使用者預訂或取消服務，
+            例如預約會議室、報名活動等。
+          </li>
+
+          <li>
+            提供學校的最新消息、公告、校園活動等相關資訊，
+            讓學生和教職員能夠快速獲取校園內的重要消息。
+          </li>
+
+          <li>
+            可以提供推送功能，
+            讓用戶可以訂閱特定的消息類別或主題，
+            以便及時接收相關資訊。
+          </li>
+
+          <li>
+            提供關於校園交通的資訊，
+            例如公共交通路線、校車時刻表、停車場指南等，
+            幫助學生和教職員在校園內外的交通方面做出適當安排。
+          </li>
+
+          <li>
+            提供即時交通狀況的查詢，
+            例如交通堵塞情況、公車到站時間等，
+            讓用戶能夠更好地預測和規劃行程。
+          </li>
+
+        </ol>
+
+      </div>
+
     </section>
-    <section class="content-section" id="certificates" aria-labelledby="certificates-title">
-      <h2 class="section-heading" id="certificates-title">專業證照</h2>
+
+
+    <!-- =========================
+         專業證照
+    ========================= -->
+
+    <section class="content-section"
+             id="certificates"
+             aria-labelledby="certificates-title">
+
+      <h2 class="section-heading" id="certificates-title">
+        專業證照
+      </h2>
+
       <div class="info-card">
+
         <ul class="info-list">
+
           <li>電腦軟體應用 丙級</li>
+
           <li>工業電子 丙級</li>
+
           <li>企業電子化資安管理維運師（資安實務與技術）</li>
+
           <li>基礎零件設計證照</li>
+
         </ul>
+
       </div>
+
     </section>
-    <section class="content-section" id="training" aria-labelledby="training-title">
-  <h2 class="section-heading" id="training-title">結訓證明</h2>
 
-  <div class="info-card">
-    <ul class="info-list">
-      <h2>Python 程式設計與 AI 輔助開發應用進階班第 01 期</h2>
-       <div class="certificate-gallery">
-      <figure>
-        <img src="images/python.png" alt="Python 程式設計與 AI 輔助開發應用進階班結訓證明">
-        <figcaption>Python 程式設計與 AI 輔助開發應用進階班第 01 期</figcaption>
-      </figure>
-      <h2>網站滲透及 AI 資安應用實務班第 01 期</h2>
-        <figure>
-          <img src="images/網站滲透.png" alt="網站滲透及 AI 資安應用實務班結訓證明">
-          <figcaption>網站滲透及 AI 資安應用實務班第 01 期</figcaption>
-        </figure>
-    </ul>
-  </div>
-  </div>
-</section>
 
-    <section class="content-section" id="interests" aria-labelledby="interests-title">
-      <h2 class="section-heading" id="interests-title">興趣</h2>
+    <!-- =========================
+         結訓證明
+    ========================= -->
+
+    <section class="content-section"
+             id="training"
+             aria-labelledby="training-title">
+
+      <h2 class="section-heading" id="training-title">
+        結訓證明
+      </h2>
+
+      <div class="info-card">
+
+        <div class="certificate-gallery">
+
+          <figure>
+
+            <img src="images/python.png"
+                 alt="Python 程式設計與 AI 輔助開發應用進階班結訓證明"
+                 loading="lazy">
+
+            <figcaption>
+              Python 程式設計與 AI 輔助開發應用進階班第 01 期
+            </figcaption>
+
+          </figure>
+
+
+          <figure>
+
+            <img src="images/網站滲透.png"
+                 alt="網站滲透及 AI 資安應用實務班結訓證明"
+                 loading="lazy">
+
+            <figcaption>
+              網站滲透及 AI 資安應用實務班第 01 期
+            </figcaption>
+
+          </figure>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         興趣
+    ========================= -->
+
+    <section class="content-section"
+             id="interests"
+             aria-labelledby="interests-title">
+
+      <h2 class="section-heading" id="interests-title">
+        興趣
+      </h2>
+
       <div class="interest-grid">
+
+        <!-- 多肉植物 -->
+
         <div class="info-card">
-          <p class="interest-label">多肉植物</p>
-          <p class="interest-note">用照片記錄我喜歡的多肉植物。</p>
-          <div id="succulentCarousel" class="carousel slide succulent-carousel" data-ride="carousel" aria-label="多肉植物照片輪播">
+
+          <p class="interest-label">
+            多肉植物
+          </p>
+
+          <p class="interest-note">
+            用照片記錄我喜歡的多肉植物。
+          </p>
+
+          <div id="succulentCarousel"
+               class="carousel slide succulent-carousel"
+               data-ride="carousel"
+               aria-label="多肉植物照片輪播">
+
+            <!-- 輪播指示器 -->
+
             <ol class="carousel-indicators">
-              <li data-target="#succulentCarousel" data-slide-to="0" class="active"></li>
-              <li data-target="#succulentCarousel" data-slide-to="1"></li>
-              <li data-target="#succulentCarousel" data-slide-to="2"></li>
-              <li data-target="#succulentCarousel" data-slide-to="3"></li>
-              <li data-target="#succulentCarousel" data-slide-to="4"></li>
-              <li data-target="#succulentCarousel" data-slide-to="5"></li>
+
+              <li data-target="#succulentCarousel"
+                  data-slide-to="0"
+                  class="active"></li>
+
+              <li data-target="#succulentCarousel"
+                  data-slide-to="1"></li>
+
+              <li data-target="#succulentCarousel"
+                  data-slide-to="2"></li>
+
+              <li data-target="#succulentCarousel"
+                  data-slide-to="3"></li>
+
+              <li data-target="#succulentCarousel"
+                  data-slide-to="4"></li>
+
+              <li data-target="#succulentCarousel"
+                  data-slide-to="5"></li>
+
             </ol>
+
+
+            <!-- 輪播圖片 -->
+
             <div class="carousel-inner" role="listbox">
+
               <div class="item active">
-                <img src="images/多肉1.jpg" alt="多肉植物照片一">
-                <div class="carousel-caption"></div>
+
+                <img src="images/多肉1.jpg"
+                     alt="多肉植物照片一"
+                     loading="lazy">
+
               </div>
+
               <div class="item">
-                <img src="images/多肉2.jpg" alt="多肉植物照片二">
-                <div class="carousel-caption"></div>
+
+                <img src="images/多肉2.jpg"
+                     alt="多肉植物照片二"
+                     loading="lazy">
+
               </div>
+
               <div class="item">
-                <img src="images/多肉3.jpg" alt="多肉植物照片三">
-                <div class="carousel-caption"></div>
+
+                <img src="images/多肉3.jpg"
+                     alt="多肉植物照片三"
+                     loading="lazy">
+
               </div>
+
               <div class="item">
-                <img src="images/多肉4.jpg" alt="多肉植物照片四">
-                <div class="carousel-caption"></div>
+
+                <img src="images/多肉4.jpg"
+                     alt="多肉植物照片四"
+                     loading="lazy">
+
               </div>
+
               <div class="item">
-                <img src="images/多肉5.jpg" alt="多肉植物照片五">
-                <div class="carousel-caption"></div>
+
+                <img src="images/多肉5.jpg"
+                     alt="多肉植物照片五"
+                     loading="lazy">
+
               </div>
+
               <div class="item">
-                <img src="images/多肉6.jpg" alt="多肉植物照片六">
-                <div class="carousel-caption"></div>
+
+                <img src="images/多肉6.jpg"
+                     alt="多肉植物照片六"
+                     loading="lazy">
+
               </div>
+
             </div>
-            <a class="left carousel-control" href="#succulentCarousel" role="button" data-slide="prev" aria-label="上一張照片">
-              <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span><span class="sr-only">上一張</span>
+
+
+            <!-- 上一張 -->
+
+            <a class="left carousel-control"
+               href="#succulentCarousel"
+               role="button"
+               data-slide="prev"
+               aria-label="上一張照片">
+
+              <span class="glyphicon glyphicon-chevron-left"
+                    aria-hidden="true"></span>
+
+              <span class="sr-only">上一張</span>
+
             </a>
-            <a class="right carousel-control" href="#succulentCarousel" role="button" data-slide="next" aria-label="下一張照片">
-              <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span><span class="sr-only">下一張</span>
+
+
+            <!-- 下一張 -->
+
+            <a class="right carousel-control"
+               href="#succulentCarousel"
+               role="button"
+               data-slide="next"
+               aria-label="下一張照片">
+
+              <span class="glyphicon glyphicon-chevron-right"
+                    aria-hidden="true"></span>
+
+              <span class="sr-only">下一張</span>
+
             </a>
+
           </div>
+
         </div>
+
+
+        <!-- 健身 -->
+
         <div class="info-card">
-          <p class="interest-label">健身</p>
-          <p class="interest-note">持續培養運動習慣，保持健康與活力。</p>
+
+          <p class="interest-label">
+            健身
+          </p>
+
+          <p class="interest-note">
+            持續培養運動習慣，保持健康與活力。
+          </p>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer><div class="container"><p>© <span id="currentYear"></span> 游承學｜個人網站</p></div></footer>
-  <button id="backToTop" type="button" title="回到頂部" aria-label="回到頂部">↑</button>
+
+  <!-- =========================
+       頁尾
+  ========================= -->
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+        © <span id="currentYear"></span>
+        游承學｜個人網站
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- 回到頂部按鈕 -->
+
+  <button id="backToTop"
+          type="button"
+          title="回到頂部"
+          aria-label="回到頂部">
+
+    ↑
+
+  </button>
+
+
+  <!-- =========================
+       JavaScript
+  ========================= -->
 
   <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+
   <script>
+
     $(function () {
-      $('#succulentCarousel').carousel({ interval: 5000, pause: 'hover' });
+
+      /* =========================
+         1. 自動輪播
+      ========================= */
+
+      $('#succulentCarousel').carousel({
+        interval: 5000,
+        pause: 'hover'
+      });
+
+
+      /* =========================
+         2. 自動更新年份
+      ========================= */
+
       $('#currentYear').text(new Date().getFullYear());
 
+
+      /* =========================
+         3. 計算工作年資
+      ========================= */
+
+      function calculateExperience() {
+
+        const jobs = document.querySelectorAll(".experience-item");
+
+        let totalMonths = 0;
+
+        jobs.forEach(job => {
+
+          const dateElement = job.querySelector(".job-date");
+          const durationElement = job.querySelector(".job-duration");
+
+          if (!dateElement || !durationElement) {
+            return;
+          }
+
+          const dateText = dateElement.textContent.trim();
+
+          // 支援半形 ~ 和全形 ～
+          const dates = dateText.split(/[~～]/);
+
+          if (dates.length !== 2) {
+            durationElement.textContent = "日期格式錯誤";
+            return;
+          }
+
+          const [startYear, startMonth] =
+            dates[0].trim().split("/").map(Number);
+
+          let endYear;
+          let endMonth;
+
+          if (
+            !startYear ||
+            !startMonth ||
+            startMonth < 1 ||
+            startMonth > 12
+          ) {
+            durationElement.textContent = "日期格式錯誤";
+            return;
+          }
+
+          if (dates[1].trim() === "仍在職") {
+
+            const today = new Date();
+
+            endYear = today.getFullYear();
+            endMonth = today.getMonth() + 1;
+
+          } else {
+
+            [endYear, endMonth] =
+              dates[1].trim().split("/").map(Number);
+
+          }
+
+          if (
+            !endYear ||
+            !endMonth ||
+            endMonth < 1 ||
+            endMonth > 12
+          ) {
+            durationElement.textContent = "日期格式錯誤";
+            return;
+          }
+
+          // 計算工作月份，起始月份也計入
+          const months =
+            (endYear - startYear) * 12 +
+            (endMonth - startMonth) + 1;
+
+          if (months <= 0) {
+            durationElement.textContent = "日期錯誤";
+            return;
+          }
+
+          totalMonths += months;
+
+          // 個別工作年資
+          const years = Math.floor(months / 12);
+
+          const remainingMonths = months % 12;
+
+          let durationText = "";
+
+          if (years > 0) {
+            durationText += years + "年";
+          }
+
+          if (remainingMonths > 0 || years === 0) {
+            durationText += remainingMonths + "個月";
+          }
+
+          durationElement.textContent = durationText;
+
+        });
+
+
+        // 計算總工作年資
+        const totalYears = Math.floor(totalMonths / 12);
+
+        const remainingMonths = totalMonths % 12;
+
+        document.getElementById("total-experience").textContent =
+          `${totalYears}年${remainingMonths}個月`;
+
+      }
+
+      calculateExperience();
+
+
+      /* =========================
+         4. 回到頂部按鈕
+      ========================= */
+
       $(window).on('scroll', function () {
+
         if ($(this).scrollTop() > 250) {
+
           $('#backToTop').fadeIn(150);
+
         } else {
+
           $('#backToTop').fadeOut(150);
+
         }
+
       });
+
 
       $('#backToTop').on('click', function () {
-        $('html, body').animate({ scrollTop: 0 }, 500);
+
+        $('html, body').animate({
+          scrollTop: 0
+        }, 500);
+
       });
-        
-
-        function calculateExperience() {
-        
-            const jobs = document.querySelectorAll(".experience-item");
-            let totalMonths = 0;
-        
-            jobs.forEach(job => {
-        
-                const dateText = job.querySelector(".job-date").textContent.trim();
-        
-                // 同時支援半形 ~ 和全形 ～
-                const dates = dateText.split(/[~～]/);
-        
-                const [startYear, startMonth] = dates[0].trim().split("/").map(Number);
-        
-                let endYear, endMonth;
-        
-                if (dates[1].trim() === "仍在職") {
-        
-                    const today = new Date();
-                    endYear = today.getFullYear();
-                    endMonth = today.getMonth() + 1;
-        
-                } else {
-        
-                    [endYear, endMonth] = dates[1].trim().split("/").map(Number);
-        
-                }
-        
-                // 計算工作月份
-                const months =
-                    (endYear - startYear) * 12 +
-                    (endMonth - startMonth) + 1;
-        
-                totalMonths += months;
-        
-                // 顯示個別工作年資
-                const years = Math.floor(months / 12);
-                const remainingMonths = months % 12;
-        
-                job.querySelector(".job-duration").textContent =
-                    `${years > 0 ? years + "年" : ""}${remainingMonths}個月`;
-        
-            });
-        
-            // 計算總年資
-            const totalYears = Math.floor(totalMonths / 12);
-            const remainingMonths = totalMonths % 12;
-        
-            document.getElementById("total-experience").textContent =
-                `${totalYears}年${remainingMonths}個月`;
-        }
-        
-        calculateExperience();
 
 
+      /* =========================
+         5. 手機版導覽列自動收合
+      ========================= */
 
-
-      // 點選導覽連結後，在手機版收合選單。
       $('#mainNav a[href^="#"]').on('click', function () {
+
         $('#mainNav').collapse('hide');
+
       });
+
     });
+
   </script>
+
 </body>
 </html>
