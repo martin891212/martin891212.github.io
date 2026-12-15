@@ -200,7 +200,7 @@
       <div class="info-card">
         <ul class="info-list">
           <h2>某鋼鐵業MIS</h2>
-          <p>2026/3~仍在職</p>
+          <p class-"job-date">2026/3~仍在職</p>
           <p>工作年資：<span class="job-duration"></span></p>
           <li>NAS系統使用者權限設定及帳戶建立</li>
           <li>騰訊企業郵箱使用者帳戶建立及歸檔備份</li>
@@ -211,7 +211,7 @@
           <li>修改鼎新(鼎捷)OA系統流程</li>
           <li>釘釘OA系統表單及審批流程設計</li>
           <h2>天崗資訊有限公司 研發部助理</h2>
-          <p>2025/7~2025/9</p>
+          <p class-"job-date">2025/7~2025/9</p>
           <p>工作年資：<span class="job-duration"></span></p>
           <li>定期與客戶開會，報告系統修改進度</li>
           <li>統整客戶需求並製作簡報交付工程師修改系統</li>
@@ -361,26 +361,25 @@
         
             jobs.forEach(job => {
         
-                // 從 HTML 讀取任職日期
                 const dateText = job.querySelector(".job-date").textContent.trim();
         
-                const dates = dateText.split("～");
+                // 同時支援半形 ~ 和全形 ～
+                const dates = dateText.split(/[~～]/);
         
-                const startDate = dates[0].trim();
-                const endDate = dates[1].trim();
+                const [startYear, startMonth] = dates[0].trim().split("/").map(Number);
         
-                // 解析開始日期
-                const [startYear, startMonth] = startDate.split("/").map(Number);
-        
-                // 解析結束日期
                 let endYear, endMonth;
         
-                if (endDate === "仍在職") {
+                if (dates[1].trim() === "仍在職") {
+        
                     const today = new Date();
                     endYear = today.getFullYear();
                     endMonth = today.getMonth() + 1;
+        
                 } else {
-                    [endYear, endMonth] = endDate.split("/").map(Number);
+        
+                    [endYear, endMonth] = dates[1].trim().split("/").map(Number);
+        
                 }
         
                 // 計算工作月份
@@ -390,16 +389,16 @@
         
                 totalMonths += months;
         
-                // 顯示單份工作年資
+                // 顯示個別工作年資
                 const years = Math.floor(months / 12);
                 const remainingMonths = months % 12;
         
                 job.querySelector(".job-duration").textContent =
-                    `${years > 0 ? years + "年" : ""}${remainingMonths > 0 ? remainingMonths + "個月" : ""}` || "0個月";
+                    `${years > 0 ? years + "年" : ""}${remainingMonths}個月`;
         
             });
         
-            // 顯示總工作年資
+            // 計算總年資
             const totalYears = Math.floor(totalMonths / 12);
             const remainingMonths = totalMonths % 12;
         
@@ -408,6 +407,8 @@
         }
         
         calculateExperience();
+
+
 
 
       // 點選導覽連結後，在手機版收合選單。
