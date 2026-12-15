@@ -199,7 +199,7 @@
       <div class="info-card">
         <ul class="info-list">
           <h2>某鋼鐵業MIS</h2>
-          <p>2026/3~仍在職</p>
+          <p>2026/3~仍在職 （<span class="job-duration"></span>）</p>
           <li>NAS系統使用者權限設定及帳戶建立</li>
           <li>騰訊企業郵箱使用者帳戶建立及歸檔備份</li>
           <li>鼎新(鼎捷)ERP系統問題排除</li>
@@ -209,7 +209,7 @@
           <li>修改鼎新(鼎捷)OA系統流程</li>
           <li>釘釘OA系統表單及審批流程設計</li>
           <h2>天崗資訊有限公司 研發部助理</h2>
-          <p>2025/7~2025/9</p>
+          <p>2025/7~2025/9（<span class="job-duration"></span>）</p>
           <li>定期與客戶開會，報告系統修改進度</li>
           <li>統整客戶需求並製作簡報交付工程師修改系統</li>
           <li>系統測試</li>
@@ -349,6 +349,65 @@
       $('#backToTop').on('click', function () {
         $('html, body').animate({ scrollTop: 0 }, 500);
       });
+        
+        function calculateExperience() {
+        
+          const jobs = document.querySelectorAll(".experience-item");
+        
+          let totalMonths = 0;
+        
+          jobs.forEach(job => {
+        
+            const start = job.dataset.start.split("-");
+        
+            const startYear = Number(start[0]);
+            const startMonth = Number(start[1]);
+        
+            let endYear, endMonth;
+        
+            // 如果仍在職，自動取得目前年月
+            if (job.dataset.current === "true") {
+        
+              const today = new Date();
+        
+              endYear = today.getFullYear();
+              endMonth = today.getMonth() + 1;
+        
+            } else {
+        
+              const end = job.dataset.end.split("-");
+        
+              endYear = Number(end[0]);
+              endMonth = Number(end[1]);
+            }
+        
+            // 計算任職月份（包含到職及離職月份）
+            const months =
+              (endYear - startYear) * 12 +
+              (endMonth - startMonth) + 1;
+        
+            totalMonths += months;
+        
+            // 顯示每份工作的年資
+            const years = Math.floor(months / 12);
+            const remainingMonths = months % 12;
+        
+            job.querySelector(".job-duration").textContent =
+              (years > 0 ? years + "年" : "") +
+              (remainingMonths > 0 ? remainingMonths + "個月" : "");
+        
+          });
+        
+          // 總年資換算
+          const totalYears = Math.floor(totalMonths / 12);
+          const remainingTotalMonths = totalMonths % 12;
+        
+          document.getElementById("total-experience").textContent =
+            totalYears + "年" + remainingTotalMonths + "個月";
+        }
+        
+        // 執行計算
+        calculateExperience();
 
       // 點選導覽連結後，在手機版收合選單。
       $('#mainNav a[href^="#"]').on('click', function () {
